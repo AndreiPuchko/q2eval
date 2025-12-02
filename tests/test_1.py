@@ -110,3 +110,34 @@ class TestQ2EvalSafety:
         sfe = Q2Eval()
         with pytest.raises(Exception, match="SafeEval error"):
             sfe.eval("undefined_var")
+
+    def test_add_builtin_to_whitelist(self):
+        """Test that adding a builtin name to white_list allows its use."""
+        sfe = Q2Eval(data_dict={"x": -10}, white_list=["abs"])
+        assert sfe.eval("abs(x)") == 10
+
+    def test_add_non_string_to_whitelist(self):
+        """Test that adding a non-string to white_list does not affect whitelist."""
+        sfe = Q2Eval(data_dict={"x": 5}, white_list=["pow"])  # len is a function, not a string
+        with pytest.raises(Exception):
+            sfe.eval("pow(x)")  # Should raise because 'len' is not added as a string
+
+    def test_set_code_string_compiles_valid_code(self):
+        """Test that _set_code_string compiles valid code and sets compiled_code."""
+        sfe = Q2Eval()
+        sfe._set_code_string("1+2")
+        assert sfe.compiled_code is not None
+        assert sfe.code_string == "1+2"
+
+    def test_set_code_string_empty_sets_none(self):
+        """Test that _set_code_string sets compiled_code to None for empty string."""
+        sfe = Q2Eval()
+        sfe._set_code_string("")
+        assert sfe.compiled_code is None
+        assert sfe.code_string == ""
+
+    def test_eval_returns_none_if_compiled_code_none(self):
+        """Test that eval returns None if compiled_code is None."""
+        sfe = Q2Eval()
+        sfe._set_code_string("")
+        assert sfe.eval() is None
