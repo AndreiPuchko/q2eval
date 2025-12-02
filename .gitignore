@@ -1,0 +1,4 @@
+poetry.lock
+.vscode/settings.json
+*.pyc
+.coverage
