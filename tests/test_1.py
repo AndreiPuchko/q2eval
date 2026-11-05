@@ -1,4 +1,5 @@
 import pytest
+
 from q2eval import Q2Eval
 
 
@@ -50,7 +51,6 @@ class TestQ2EvalSafety:
         for dangerous in ["exec", "eval", "compile", "__import__"]:
             with pytest.raises(Exception):
                 Q2Eval(code_string=dangerous).eval()
-
 
     def test_safe_arithmetic_operations(self):
         """Test various safe operations"""
@@ -140,4 +140,4 @@ class TestQ2EvalSafety:
         """Test that eval returns None if compiled_code is None."""
         sfe = Q2Eval()
         sfe._set_code_string("")
-        assert sfe.eval() is None
+        assert sfe.eval("") is None

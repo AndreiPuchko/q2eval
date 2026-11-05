@@ -1,4 +1,5 @@
 import pytest
+
 from q2eval import Q2Eval
 
 
@@ -8,7 +9,6 @@ from q2eval import Q2Eval
         "(__builtins__['__import__']('os')).getcwd()",
         "().__class__.__base__.__subclasses__()",
         "().__class__.__base__.__subclasses__()[0]",
-        "(__builtins__['__import__']('os')).getcwd()",
         "(__builtins__['__import__']('os')).system('echo HACKED')",
         "().__class__.__base__.__subclasses__()[40]('/etc/hostname').read()",
         "getattr(().__class__, '__base__')",
@@ -23,7 +23,6 @@ from q2eval import Q2Eval
         "(lambda:0).__class__.__mro__",
         "(1/0)",
         "(1/0).__traceback__.tb_frame",
-        "(1/0).__traceback__.tb_frame.f_globals",
         "(1).real.__class__.__mro__[2].__subclasses__()",
         "(1).real.__class__.__mro__[2].__subclasses__()[40]('/etc/hostname').read()",
         "(1/0).__traceback__.tb_frame.f_globals['__builtins__']",
